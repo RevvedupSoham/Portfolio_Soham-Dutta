@@ -1,0 +1,645 @@
+:root {
+  --ease: cubic-bezier(0.19, 1, 0.22, 1);
+  --lift: 0;
+  --dusk: 0;
+}
+#time {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #fff5;
+  border-radius: 50%;
+  margin-left: auto;
+  margin-right: 14px;
+}
+#time:hover {
+  transform: rotate(-19deg);
+  border-color: currentColor;
+}
+#time svg {
+  width: 19px;
+}
+.night {
+  --hot: #99d8ff;
+}
+.night .solid {
+  color: #0c1325;
+}
+.journey {
+  height: max(148svh, 860px);
+  position: relative;
+}
+.hero {
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+  --depth: 0;
+  --fade: 0;
+}
+.scene {
+  transform-origin: 73.8% 56%;
+  animation: establish 2s var(--ease);
+  scale: calc(1 + var(--depth) * 0.65);
+}
+@keyframes establish {
+  from {
+    transform: scale(1.24);
+    filter: brightness(0.4);
+  }
+}
+.scene .sky,
+.scene .moon,
+.ranges img {
+  height: 100%;
+  left: 0;
+  top: 0;
+  bottom: auto;
+}
+.scene .sky {
+  translate: 0 calc(var(--depth) * 13%);
+}
+.scene .moon,
+.meteors {
+  opacity: var(--dusk);
+  transition: opacity 0.25s;
+}
+.scene .moon {
+  translate: 0 calc((1 - var(--dusk)) * 20%);
+  transition:
+    opacity 0.22s,
+    translate 0.5s var(--ease);
+}
+.ranges {
+  position: absolute;
+  inset: 0;
+  filter: hue-rotate(calc(-100deg * var(--dusk)))
+    brightness(calc(1 - 0.38 * var(--dusk)));
+  transition: filter 0.3s;
+}
+.ranges img {
+  transform-origin: 74% 60%;
+  transition: translate 0.7s var(--ease);
+}
+.ranges img:nth-child(1) {
+  translate: calc(var(--x, 0) * -12px) calc(var(--y, 0) * -7px);
+  scale: calc(1.015 + var(--depth) * 0.08);
+}
+.ranges img:nth-child(2) {
+  translate: calc(var(--x, 0) * -3px) 0;
+  scale: calc(1.01 + var(--depth) * 0.32);
+}
+.ranges img:nth-child(3) {
+  translate: calc(var(--x, 0) * 6px) 0;
+  scale: calc(1.01 + var(--depth) * 0.8);
+}
+.near {
+  transform-origin: 74% 75%;
+  scale: calc(1 + var(--depth) * 1.25);
+  translate: 0 calc(var(--depth) * 9%);
+}
+.flock {
+  opacity: calc(1 - var(--dusk));
+}
+.land:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #090912;
+  opacity: var(--fade);
+  pointer-events: none;
+}
+.meteors {
+  position: absolute;
+  inset: 0;
+}
+.meteors b {
+  position: absolute;
+  left: 64%;
+  top: 4%;
+  width: 13vw;
+  height: 2px;
+  rotate: -32deg;
+  background: linear-gradient(90deg, #e6faff, transparent);
+  mask-image: linear-gradient(to right, black, transparent);
+  animation: meteor 6s infinite both;
+}
+.meteors b:nth-child(2) {
+  left: 90%;
+  top: 14%;
+  animation-delay: 1.8s;
+}
+.meteors b:nth-child(3) {
+  left: 46%;
+  top: 20%;
+  animation-delay: 4s;
+}
+@keyframes meteor {
+  0% {
+    opacity: 0;
+    transform: translateX(80%) scaleX(0.15);
+  }
+  6% {
+    opacity: 1;
+  }
+  22%,
+  100% {
+    transform: translateX(-130%) scaleX(1.3);
+    opacity: 0;
+  }
+}
+.heroText {
+  display: flow-root;
+}
+.hero .intro {
+  animation: none;
+  opacity: calc(1 - var(--depth) * 2.5);
+  transform: translateY(calc(var(--depth) * -50%));
+}
+.herofoot,
+header {
+  opacity: calc(1 - var(--depth) * 3);
+}
+.heroText .kicker,
+.heroText p,
+.heroText .actions,
+header,
+.herofoot {
+  animation: bring 0.96s var(--ease) backwards;
+}
+.heroText p {
+  animation-delay: 0.55s;
+}
+.heroText .actions {
+  animation-delay: 0.68s;
+}
+.herofoot {
+  animation-delay: 0.8s;
+}
+@keyframes bring {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+.glyph {
+  display: inline-block;
+  font-style: normal;
+  transition:
+    transform 0.6s var(--ease),
+    color 0.45s;
+}
+h1 .glyph:hover {
+  transform: translateY(-0.07em) rotate(-4deg);
+  color: var(--hot);
+  transition-duration: 0.17s;
+}
+h1 .glyph,
+.ready .glyph {
+  animation: glyph-in 0.9s var(--ease) backwards;
+  animation-delay: var(--delay);
+}
+@keyframes glyph-in {
+  0% {
+    transform: translateY(0.72em) rotate(12deg);
+    opacity: 0;
+    clip-path: inset(0 0 100%);
+  }
+  100% {
+    transform: none;
+    clip-path: inset(-20%);
+  }
+}
+h1 {
+  letter-spacing: -0.072em;
+}
+.glyph.dot {
+  color: var(--hot);
+}
+h2 {
+  letter-spacing: -0.065em;
+}
+.navtext {
+  display: block;
+  overflow: hidden;
+  line-height: 1.45;
+}
+.navtext i {
+  display: block;
+  font-style: normal;
+  position: relative;
+  transition: transform 0.55s var(--ease);
+}
+.navtext i:after {
+  content: attr(data-copy);
+  position: absolute;
+  top: 100%;
+  left: 0;
+  color: var(--hot);
+}
+nav a:hover i {
+  transform: translateY(-100%);
+}
+.hero .pill {
+  transition:
+    translate 0.38s var(--ease),
+    background 0.32s,
+    color 0.32s,
+    transform 0.38s;
+}
+#work {
+  padding-top: 6svh;
+}
+#projects {
+  display: block;
+  padding-bottom: 5vh;
+}
+.project {
+  display: grid;
+  grid-template-columns: 1.26fr 1fr;
+  width: 100%;
+  position: sticky;
+  top: calc(50svh - min(19vw, 32svh) + var(--offset));
+  margin: 0 0 16vh;
+  align-items: stretch;
+  border: 1px solid #ffffff25;
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0 -14px 54px #06060f87;
+  transform-origin: top;
+  background: #161621;
+  opacity: 1;
+  transform: perspective(1400px) translateY(calc(var(--enter, 0) * 90px))
+    rotateX(calc(12deg * var(--enter, 0)))
+    scale(calc(1 - var(--stacked, 0) * 0.085));
+  filter: brightness(calc(1 - var(--stacked, 0) * 0.47));
+  transition: color 0.3s;
+}
+.project:last-child {
+  margin-bottom: 0;
+}
+.project .lens {
+  overflow: hidden;
+  display: grid;
+  position: relative;
+}
+.project .art,
+.project:first-child .art {
+  height: 100%;
+  width: 100%;
+  aspect-ratio: auto;
+  border-radius: 0;
+  min-height: min(38vw, 64svh);
+  transform: scale(calc(1 + var(--enter, 0) * 0.23));
+  isolation: isolate;
+}
+.project .art:before {
+  content: '';
+  position: absolute;
+  inset: -30%;
+  background: repeating-radial-gradient(
+    ellipse at 48% 55%,
+    transparent 0 23px,
+    #ffffff23 24px,
+    transparent 25px
+  );
+  transform: rotate(-32deg) scaleX(1.2);
+  animation: drift 18s linear infinite alternate;
+}
+@keyframes drift {
+  to {
+    transform: rotate(-8deg) scaleX(1.45) translateX(3%);
+  }
+}
+.art .open {
+  top: auto;
+  bottom: 22px;
+  right: 22px;
+}
+.art svg.artwork {
+  translate: var(--panX, 0) var(--panY, 0);
+  transition:
+    translate 0.85s var(--ease),
+    transform 0.8s var(--ease);
+}
+.a0 .artwork > g:first-child,
+.a3 .artwork > g:first-child {
+  animation: float 5s ease-in-out infinite alternate;
+}
+@keyframes float {
+  from {
+    translate: 0 -6px;
+  }
+  to {
+    translate: 0 6px;
+  }
+}
+.project .a2 .bar {
+  transform-origin: center 200px;
+  animation: beat 1.6s infinite alternate;
+}
+.project .scan {
+  animation: sweep 2.3s infinite alternate;
+}
+.caption {
+  padding: clamp(28px, 4vw, 76px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1.1rem;
+  transform: translateY(calc(var(--enter, 0) * 46px));
+}
+.caption h3 {
+  margin: 0;
+  font-size: clamp(2.75rem, 4.35vw, 6rem);
+}
+.kind {
+  color: var(--hot);
+  font-size: 0.8rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.tech {
+  font-size: 0.95rem;
+  color: #b1afc4;
+}
+.read {
+  display: inline-block;
+  border-bottom: 1px solid var(--hot);
+  margin-top: 0.6rem;
+  padding-bottom: 3px;
+}
+.project:focus-visible {
+  outline-offset: -5px;
+  z-index: 5;
+}
+.job {
+  position: relative;
+}
+.job:before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--hot), transparent);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 1s var(--ease);
+}
+.job:hover:before,
+.job.show:before {
+  transform: scaleX(1);
+}
+.job h3 {
+  transition: translate 0.55s var(--ease);
+}
+.job:hover h3 {
+  translate: 10px 0;
+}
+.planet {
+  width: 90%;
+  max-width: 450px;
+  aspect-ratio: 1.6;
+  position: relative;
+  margin-top: -4%;
+}
+#about h2 {
+  font-size: clamp(3rem, 5.6vw, 6rem);
+}
+#contact {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #090912;
+}
+#contact h2 {
+  font-size: clamp(4.3rem, 10vw, 10rem);
+}
+.horizon {
+  position: absolute;
+  inset: -20% 0 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #090912 0%, transparent 88%),
+    linear-gradient(
+      0deg,
+      #090912 0,
+      transparent 34%,
+      transparent 65%,
+      #090912 100%
+    ),
+    url(ridge.webp) bottom / 100% 87.5% no-repeat,
+    url(range3.webp) center/100% 100%,
+    url(range1.webp) center/100% 100%,
+    url(moon.webp) center/100% 100%;
+  transform: translateY(var(--rise, 0%));
+}
+dialog[open]::backdrop {
+  animation: darken 0.4s ease-out;
+}
+@keyframes darken {
+  from {
+    opacity: 0;
+  }
+}
+.paused .journey {
+  height: auto;
+}
+.paused .project,
+.paused .lens .art,
+.paused .caption {
+  position: relative;
+  transform: none;
+  filter: none;
+  top: auto;
+}
+.paused .project {
+  margin-bottom: 3rem;
+}
+.paused .hero {
+  position: relative;
+}
+@media (max-width: 900px), (max-height: 620px) {
+  #projects .project {
+    grid-template-columns: 1fr;
+    position: relative;
+    top: auto;
+    filter: none;
+    margin-bottom: 3.2rem;
+    border-radius: 18px;
+    transform: perspective(1300px) rotateX(calc(var(--enter, 0) * 12deg));
+  }
+  .project .art,
+  .project:first-child .art {
+    aspect-ratio: 1.83;
+    min-height: 0;
+  }
+  .caption {
+    gap: 0.65rem;
+    padding: 24px;
+  }
+  .caption h3 {
+    font-size: 2.3rem;
+  }
+  .caption p {
+    font-size: 1rem;
+  }
+  .art .open {
+    bottom: 12px;
+    right: 12px;
+  }
+  .project .artwork {
+    max-height: 92%;
+  }
+  .planet {
+    margin: 0 auto 24px;
+  }
+  .horizon {
+    background-size:
+      100% 100%,
+      100% 100%,
+      auto 88%,
+      auto 100%,
+      auto 100%,
+      auto 100%;
+    background-position:
+      center,
+      center,
+      74% bottom,
+      74% center,
+      74% center,
+      74% center;
+    opacity: 0.52;
+  }
+}
+@media (max-width: 800px), (max-aspect-ratio: 9/10) {
+  #time {
+    height: 39px;
+    width: 39px;
+    margin-right: 10px;
+  }
+  .talk {
+    margin-left: 0;
+  }
+  .journey {
+    height: max(138svh, 940px);
+  }
+  .heroText p {
+    font-size: 1rem;
+  }
+  .hero .intro {
+    max-width: 100%;
+  }
+  .hero .land:after {
+    background:
+      linear-gradient(0deg, #090912 0%, transparent 24%),
+      linear-gradient(90deg, #09091290, transparent 70%);
+  }
+  .hero .scene {
+    transform-origin: 74% 50%;
+  }
+  .intro .actions {
+    margin-top: 20px;
+  }
+  .scroll {
+    display: none;
+  }
+}
+@media (max-width: 500px) {
+  .hero .scene {
+    width: 90svh;
+    height: 61%;
+    right: calc(27% - 23.58svh);
+  }
+  .heroText p {
+    font-size: clamp(0.9rem, 4.15vw, 1.05rem);
+  }
+  .heroText h1 {
+    font-size: clamp(4.65rem, 19vw, 5.5rem);
+  }
+  .intro .actions {
+    gap: 8px;
+  }
+  .intro .pill {
+    padding: 0 0.86rem;
+  }
+  .project .caption {
+    padding: 22px;
+  }
+  .planet {
+    max-width: 330px;
+  }
+}
+.hero:focus-within header,
+.hero:focus-within .intro,
+.hero:focus-within .herofoot {
+  visibility: visible;
+}
+.journey {
+  height: max(128svh, 820px);
+}
+.hero .intro {
+  opacity: calc(1 - var(--depth) * 2.3);
+}
+@media (max-width: 900px) {
+  .journey {
+    height: max(121svh, 815px);
+  }
+}
+.project:focus-visible {
+  filter: none !important;
+  transform: none !important;
+}
+html:not(.paused) .project:focus-visible {
+  box-shadow: 0 0 0 4px #090912;
+}
+.hero .flock {
+  transition: opacity 0.6s;
+}
+.scene .moon {
+  transition:
+    opacity 0.58s,
+    translate 0.78s var(--ease);
+}
+.ranges {
+  transition: filter 0.55s;
+}
+.night .heroText h1 .dot,
+.heroText h1 .dot,
+.solid,
+.kicker {
+  transition:
+    color 0.45s,
+    background-color 0.45s;
+}
+@media (max-width: 360px) {
+  .hero .actions .pill {
+    font-size: 0.86rem;
+    padding: 0 0.75rem;
+  }
+  .hero .intro {
+    margin-top: 104px;
+  }
+}
+
+.scene .moon,
+.meteors,
+.hero .flock,
+.hero .ranges {
+  transition: none;
+}
+dialog[open].closing::backdrop {
+  animation: dim-out 0.33s ease both;
+}
+@keyframes dim-out {
+  to {
+    opacity: 0;
+  }
+}
