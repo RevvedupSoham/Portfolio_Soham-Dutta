@@ -690,8 +690,6 @@ dialog p {
   .wrap {
     padding: 4rem var(--pad);
   }
-  #projects,
-  .split,
   .project:first-child .art {
     aspect-ratio: 1.65;
   }

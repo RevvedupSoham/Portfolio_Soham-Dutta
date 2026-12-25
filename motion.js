@@ -208,89 +208,24 @@ function exitPanel() {
     closing = false
   }
 }
-const globe = $('#orbit'),
-  pen = globe.getContext('2d')
-globe.width = 900
-globe.height = 562
-let targetLongitude = 0,
-  longitude = 0,
-  globeFrame,
-  visible = false,
-  stamp = 0
-function renderGlobe(ms) {
-  if (!visible) return
-  if (!paused) globeFrame = requestAnimationFrame(renderGlobe)
-  longitude +=
-    (targetLongitude - longitude) *
-    (1 - Math.exp(-Math.min(40, ms - stamp) / 115))
-  stamp = ms
-  const angle = paused ? 0 : ms * 0.00018 + longitude
-  pen.clearRect(0, 0, 900, 562)
-  pen.save()
-  pen.translate(450, 280)
-  pen.rotate(-0.3)
-  const hot = night ? '135,197,255' : '255,128,89'
-  const halo = pen.createRadialGradient(0, 0, 20, 0, 0, 280)
-  halo.addColorStop(0, 'rgba(' + hot + ',.02)')
-  halo.addColorStop(0.7, 'rgba(' + hot + ',.15)')
-  halo.addColorStop(1, 'transparent')
-  pen.fillStyle = halo
-  pen.fillRect(-300, -300, 600, 600)
-  for (let i = -21; i <= 21; i++) {
-    let phi = (i * Math.PI) / 44,
-      cos = Math.cos(phi),
-      n = Math.round(88 * cos)
-    for (let j = 0; j < n; j++) {
-      let lon = (j * Math.PI * 2) / n + angle,
-        z = Math.cos(lon) * cos
-      if (z < 0) continue
-      let x = Math.sin(lon) * cos,
-        y = Math.sin(phi)
-      pen.fillStyle = 'rgb(' + hot + ')'
-      pen.globalAlpha = 0.22 + z * 0.68
-      pen.beginPath()
-      pen.arc(210 * x, 210 * y, 1.4 + z * 1.7, 0, 7)
-      pen.fill()
-    }
-  }
-  pen.globalAlpha = 1
-  for (let j = 0; j < 2; j++) {
-    pen.save()
-    pen.rotate(0.15 - j * 0.47)
-    pen.strokeStyle = 'rgba(' + hot + ',.52)'
-    pen.lineWidth = 1.8
-    pen.beginPath()
-    pen.ellipse(0, 0, 395 - j * 55, 78 + j * 25, 0, 0, 7)
-    pen.stroke()
-    pen.fillStyle = '#fff7de'
-    pen.beginPath()
-    pen.arc(
-      (395 - j * 55) * Math.cos(angle * 3 + j * 2),
-      (78 + j * 25) * Math.sin(angle * 3 + j * 2),
-      7,
-      0,
-      7,
-    )
-    pen.fill()
-    pen.restore()
-  }
-  pen.restore()
+const portrait = $('.portrait')
+function resetPortrait() {
+  portrait.style.removeProperty('--x')
+  portrait.style.removeProperty('--y')
 }
-globe.onpointermove = (e) => {
-  if (!paused) targetLongitude = (e.offsetX / globe.clientWidth - 0.5) * 2
+portrait.onpointermove = (e) => {
+  if (paused || media.matches || e.pointerType !== 'mouse') return
+  const r = portrait.getBoundingClientRect()
+  portrait.style.setProperty(
+    '--x',
+    (0.5 - (e.clientY - r.top) / r.height) * 6 + 'deg',
+  )
+  portrait.style.setProperty(
+    '--y',
+    ((e.clientX - r.left) / r.width - 0.5) * 6 + 'deg',
+  )
 }
-globe.onpointerleave = () => {
-  targetLongitude = 0
-}
-function globeStart() {
-  cancelAnimationFrame(globeFrame)
-  stamp = -50
-  globeFrame = requestAnimationFrame(renderGlobe)
-}
-new IntersectionObserver(([r]) => {
-  visible = r.isIntersecting
-  globeStart()
-}).observe(globe)
-motion.addEventListener('click', globeStart)
-media.addEventListener('change', globeStart)
+portrait.onpointerleave = resetPortrait
+motion.addEventListener('click', resetPortrait)
+media.addEventListener('change', resetPortrait)
 updateMotion()

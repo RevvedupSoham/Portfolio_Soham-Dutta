@@ -1,6 +1,6 @@
 # Soham Dutta · Developer portfolio
 
-[Explore the live portfolio](https://soham-dutta-portfolio.iridescentvenus32.chatgpt.site) · [View my résumé](resume.pdf)
+[Explore the live portfolio](https://revvedupsoham.vercel.app) · [View my résumé](resume.pdf)
 
 I build web applications, AI tools and gesture interfaces. This site brings together five projects, my internships and ways to reach me.
 
@@ -14,7 +14,7 @@ I build web applications, AI tools and gesture interfaces. This site brings toge
 
 ## Design and implementation
 
-The mountain landscape shifts from sunset to night as you scroll. Native scrolling drives the page, while JavaScript eases the motion of individual layers and project cards. Canvas draws the drifting sparks and rotating globe. The site respects reduced-motion preferences and includes a manual pause control.
+The mountain landscape shifts from sunset to night as you scroll. Native scrolling drives the page, while JavaScript eases the motion of individual layers and project cards. The About Me portrait uses CSS framing and orbital animation, with a glow that follows the sunset and night themes. The site respects reduced-motion preferences and includes a manual pause control.
 
 ## Run locally
 
@@ -32,7 +32,7 @@ Open [localhost:4173](http://localhost:4173). The site uses static HTML, CSS and
 | --- | --- |
 | index.html | Page structure, introduction and contact links |
 | app.js | Project data, illustrations, internships and interactions |
-| motion.js | Scroll easing, project transitions and globe rendering |
+| motion.js | Scroll easing, project transitions and portrait motion |
 | style.css and motion.css | Layout, responsive styling, animation and reduced motion |
 | resume.pdf | Downloadable résumé |
 

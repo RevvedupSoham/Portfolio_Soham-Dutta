@@ -379,13 +379,6 @@ nav a:hover i {
   outline-offset: -5px;
   z-index: 5;
 }
-.planet {
-  width: 90%;
-  max-width: 450px;
-  aspect-ratio: 1.6;
-  position: relative;
-  margin-top: -4%;
-}
 #about h2 {
   font-size: clamp(3rem, 5.6vw, 6rem);
 }
@@ -474,9 +467,6 @@ dialog[open]::backdrop {
   .project .artwork {
     max-height: 92%;
   }
-  .planet {
-    margin: 0 auto 24px;
-  }
   .horizon {
     background-size:
       100% 100%,
@@ -549,9 +539,6 @@ dialog[open]::backdrop {
   .project .caption {
     padding: 22px;
   }
-  .planet {
-    max-width: 330px;
-  }
 }
 .hero:focus-within header,
 .hero:focus-within .intro,
@@ -617,5 +604,109 @@ dialog[open].closing::backdrop {
 @keyframes dim-out {
   to {
     opacity: 0;
+  }
+}
+
+.portrait {
+  --glow: #ff673a40;
+  position: relative;
+  width: 93%;
+  margin: 0 auto;
+  isolation: isolate;
+  aspect-ratio: 8/7;
+}
+.frame {
+  overflow: hidden;
+  position: absolute;
+  inset: 0;
+  border-radius: 9%;
+  box-shadow:
+    0 0 0 1px #ffffff48,
+    0 0 90px 4px var(--glow);
+  transition:
+    box-shadow 1s,
+    transform 0.65s ease-out;
+  transform: perspective(1000px) rotateX(var(--x, 0deg)) rotateY(var(--y, 0deg));
+}
+.portrait img {
+  position: absolute;
+  width: 120%;
+  height: auto;
+  top: -47.14%;
+  left: -10%;
+}
+.orbit {
+  position: absolute;
+  inset: 18% -10%;
+  border: 1px solid color-mix(in srgb, var(--hot) 50%, transparent);
+  border-radius: 50%;
+  transform: rotate(-32deg);
+  z-index: -1;
+}
+.orbit.two {
+  transform: rotate(26deg);
+  inset: 12% -8%;
+  opacity: 0.58;
+}
+.orbit:after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 100%;
+  background: var(--hot);
+  box-shadow: 0 0 14px var(--hot);
+  offset-path: ellipse(50% 50% at 50% 50%);
+  animation: travel 19s linear infinite;
+  offset-distance: 0%;
+}
+.two:after {
+  animation-direction: reverse;
+  animation-duration: 26s;
+  offset-distance: 50%;
+}
+@keyframes travel {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+
+.night .portrait {
+  --glow: #417fff50;
+}
+.paused .portrait .frame {
+  transform: none;
+}
+.paused .orbit:after {
+  animation-play-state: paused;
+}
+#about .split {
+  align-items: center;
+  gap: 8%;
+}
+#about .bio p {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+#about .bio .stack {
+  font-size: 1rem;
+}
+@media (max-width: 800px) {
+  #about .split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 42px;
+  }
+  .portrait {
+    width: min(91%, 440px);
+  }
+  #about h2 {
+    font-size: clamp(36px, 10vw, 64px);
+    margin-bottom: 38px;
+  }
+  #about .bio p {
+    font-size: 1rem;
   }
 }
