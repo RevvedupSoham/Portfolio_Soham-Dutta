@@ -57,20 +57,35 @@ const jobs = [
   [
     'Mar – May 2026',
     'Cloud Computing Intern',
-    'Corizo Edutech · Gurugram',
-    'Practised managing virtual servers, storage and permissions through guided AWS exercises with EC2, S3 and IAM.',
+    'Corizo Edutech Pvt. Ltd.',
+    'Gurugram',
+    'Remote',
+    [
+      'In guided AWS projects, I worked with EC2 virtual servers, stored files in S3 and used IAM permissions to control access to cloud resources.',
+      'I also practised Linux fundamentals and studied how virtualisation and cloud security work in an AWS environment.',
+    ],
   ],
   [
     'Jan – Mar 2026',
     'Data Analytics Intern',
-    'Algonive · Bengaluru',
-    'Prepared data for customer segmentation and Netflix recommendations using Python and SQL. Built Streamlit dashboards to explain patterns in the data.',
+    'Algonive',
+    'Bengaluru',
+    'Remote',
+    [
+      'I prepared data for two projects, one on Netflix recommendations and another on customer segmentation. I queried records with SQL and cleaned them in Python using Pandas and NumPy.',
+      'I used Matplotlib to explore patterns in the data and built interactive Streamlit dashboards to present the trends I found.',
+    ],
   ],
   [
     'Jul – Aug 2025',
     'Industrial Intern',
-    'Ardent Computech · Kolkata',
-    'Contributed Python code to a team project and helped document how the software worked for project reviews.',
+    'Ardent Computech Pvt. Ltd.',
+    'Kolkata',
+    'On-site',
+    [
+      'I worked on-site with the Ardent team in Kolkata, writing Python code for a shared software project.',
+      'I also helped prepare the technical documentation for project reviews, explaining how the software worked so reviewers could follow the team’s implementation.',
+    ],
   ],
 ]
 const repeat = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join('')
@@ -142,8 +157,15 @@ dlg.oncancel = (e) => {
 }
 $('#jobs').innerHTML = jobs
   .map(
-    ([date, role, org, info]) =>
-      `<article class="job reveal"><time>${date}</time><div><h3>${role}</h3><div class="stack">${org}</div><p>${info}</p></div></article>`,
+    ([date, role, org, city, mode, details]) =>
+      `<article class="job reveal">
+        <div class="job-meta"><span>${date}</span><span class="job-mode">${mode}</span></div>
+        <div>
+          <h3>${role}</h3>
+          <div class="stack">${org} · ${city}</div>
+          <ul>${details.map(detail => `<li>${detail}</li>`).join('')}</ul>
+        </div>
+      </article>`,
   )
   .join('')
 const observer = new IntersectionObserver((rows) =>
