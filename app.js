@@ -60,9 +60,11 @@ const jobs = [
     'Corizo Edutech Pvt. Ltd.',
     'Gurugram',
     'Remote',
+    'corizo.jpg',
+    ['AWS EC2', 'S3', 'IAM', 'Linux'],
     [
-      'In guided AWS projects, I worked with EC2 virtual servers, stored files in S3 and used IAM permissions to control access to cloud resources.',
-      'I also practised Linux fundamentals and studied how virtualisation and cloud security work in an AWS environment.',
+      'I worked through guided AWS projects using EC2 for virtual servers, S3 for file storage and IAM to manage access to resources.',
+      'I practised Linux fundamentals and explored how virtualisation and permissions affect cloud security.',
     ],
   ],
   [
@@ -71,9 +73,11 @@ const jobs = [
     'Algonive',
     'Bengaluru',
     'Remote',
+    null,
+    ['Python', 'SQL', 'Pandas', 'NumPy', 'Matplotlib', 'Streamlit'],
     [
-      'I prepared data for two projects, one on Netflix recommendations and another on customer segmentation. I queried records with SQL and cleaned them in Python using Pandas and NumPy.',
-      'I used Matplotlib to explore patterns in the data and built interactive Streamlit dashboards to present the trends I found.',
+      'I queried records with SQL and cleaned them in Python for two projects on Netflix recommendations and customer segmentation.',
+      'I explored patterns with Matplotlib and built interactive Streamlit dashboards to present the trends I found.',
     ],
   ],
   [
@@ -82,9 +86,11 @@ const jobs = [
     'Ardent Computech Pvt. Ltd.',
     'Kolkata',
     'On-site',
+    'ardent.png',
+    ['Python', 'Technical documentation'],
     [
-      'I worked on-site with the Ardent team in Kolkata, writing Python code for a shared software project.',
-      'I also helped prepare the technical documentation for project reviews, explaining how the software worked so reviewers could follow the team’s implementation.',
+      'I worked alongside the team in Kolkata, writing Python code for a shared software project.',
+      'I helped prepare technical documentation for project reviews, explaining how the application worked and how the team implemented it.',
     ],
   ],
 ]
@@ -155,15 +161,28 @@ dlg.oncancel = (e) => {
   e.preventDefault()
   exitPanel()
 }
+const modeIcon = {
+  Remote:
+    '<path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0m-11 4a6 6 0 0 1 8 0"/><circle cx="12" cy="20" r="1"/>',
+  'On-site':
+    '<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+}
 $('#jobs').innerHTML = jobs
   .map(
-    ([date, role, org, city, mode, details]) =>
+    ([date, role, org, city, mode, logo, skills, details]) =>
       `<article class="job reveal">
-        <div class="job-meta"><span>${date}</span><span class="job-mode">${mode}</span></div>
-        <div>
+        <div class="job-meta">
+          <span>${date}</span>
+          <span class="job-mode"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">${modeIcon[mode]}</svg>${mode}</span>
+        </div>
+        <div class="milestone" aria-hidden="true">
+          <span class="company-mark">${logo ? `<img src="${logo}" alt="" width="52" height="52" loading="lazy">` : 'A'}</span>
+        </div>
+        <div class="job-copy">
           <h3>${role}</h3>
-          <div class="stack">${org} · ${city}</div>
-          <ul>${details.map(detail => `<li>${detail}</li>`).join('')}</ul>
+          <div class="company">${org} <span>· ${city}</span></div>
+          <ul>${details.map((detail) => `<li>${detail}</li>`).join('')}</ul>
+          <ul class="tools" aria-label="Skills used">${skills.map((skill) => `<li>${skill}</li>`).join('')}</ul>
         </div>
       </article>`,
   )
